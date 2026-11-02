@@ -1,3 +1,4 @@
+import Image from "next/image";
 const features = [
   {
     number: "01",
@@ -7,7 +8,7 @@ const features = [
   },
   {
     number: "02",
-    title: "Organize",
+    title: "Organize",  
     description:
       "Estruture sua operação, acompanhe custos e mantenha suas informações em um só lugar.",
   },
@@ -18,22 +19,27 @@ const features = [
       "Use dados, planejamento e acompanhamento para identificar oportunidades de melhoria.",
   },
 ];
-
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#f5f0e6] text-[#211f1b]">
-      <header className="border-b border-[#ded4c0]">
+      <main className="min-h-screen bg-[#f5f0e6] text-[#211f1b]">
+      <header className="border-b border-[#ded4c0] bg-[#211e2b]">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
           <a href="#" className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#b18a46] text-xl font-semibold text-white">
-              H
+            <span className="flex h-18 w-18 items-center justify-center rounded-full  overflow-hidden">
+              <Image
+                src="/simbolo.png"
+                alt="Horizonte Eventus"
+                width={60}
+                height={1}
+                className="h-full w-full object-cover"
+                />
             </span>
             <span>
-              <span className="block text-sm font-bold tracking-[0.22em]">
+              <span className="block text-xl font-bold tracking-[0.1em] text-[#f5f0e6]">
                 HORIZONTE
               </span>
-              <span className="block text-xs tracking-[0.3em] text-[#8b7756]">
-                STUDIO
+              <span className="block text-l tracking-[0.15em] text-[#f5f0e6]">
+                EVENTUS
               </span>
             </span>
           </a>
@@ -220,7 +226,7 @@ export default function Home() {
 
       <footer className="border-t border-[#ded4c0]">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-8 text-sm text-[#716a5d] md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} Horizonte Studio.</p>
+          <p>© 2026 Horizonte Studio.</p>
           <p>Educação digital com estratégia e organização.</p>
         </div>
       </footer>
