@@ -21,8 +21,8 @@ const features = [
 ];
 export default function Home() {
   return (
-      <main className="min-h-screen bg-[#f5f0e6] text-[#211f1b]">
-      <header className="border-b border-[#ded4c0] bg-[#211e2b]">
+      <main className="min-h-screen bg-[#CDBE9F] text-[#211f1b]">
+      <header className="border-b border-[#ded4c0] bg-[#2B2216]">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
           <a href="#" className="flex items-center gap-3">
             <span className="flex h-18 w-18 items-center justify-center rounded-full  overflow-hidden">
@@ -35,27 +35,33 @@ export default function Home() {
                 />
             </span>
             <span>
-              <span className="block text-xl font-bold tracking-[0.1em] text-[#f5f0e6]">
+              <span className="block text-xl font-bold tracking-[0.1em] text-[#EFE6D3]">
                 HORIZONTE
               </span>
-              <span className="block text-l tracking-[0.15em] text-[#f5f0e6]">
+              <span className="block text-l tracking-[0.15em] text-[#C9A24B]">
                 EVENTUS
               </span>
             </span>
           </a>
 
           <div className="hidden items-center gap-8 text-sm md:flex">
-            <a href="#metodo" className="transition hover:text-[#9b742e]">
+            <a
+                href="#metodo"
+                className="inline-block transition-all duration-600 hover:text-[#9b742e] hover:scale-110 text-[#CDBE9F]"
+            >
               Nossa proposta
             </a>
-            <a href="#planos" className="transition hover:text-[#9b742e]">
+            <a
+                href="#planos"
+               className="inline-block transition-all duration-600 hover:text-[#9b742e] hover:scale-115 text-[#CDBE9F]"
+            >
               Planos
             </a>
           </div>
 
           <a
-            href="#planos"
-            className="rounded-full bg-[#29251e] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#4b4030]"
+              href="#planos"
+              className="inline-block rounded-full px-5 py-3 text-sm font-medium transition-all duration-600 bg-[#CDBE9F] text-[#2B2216] hover:bg-[#C9A24B] hover:scale-115"
           >
             Conhecer a Horizonte
           </a>
@@ -64,11 +70,11 @@ export default function Home() {
 
       <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 md:grid-cols-2 md:py-28">
         <div>
-          <p className="mb-6 text-xs font-semibold tracking-[0.24em] text-[#98743b]">
+          <p className="mb-6 text-xs font-semibold tracking-[0.24em] text-[#2B2216]">
             EDUCAÇÃO · ESTRATÉGIA · TECNOLOGIA
           </p>
 
-          <h1 className="max-w-2xl text-5xl font-medium leading-[1.08] tracking-tight md:text-7xl">
+          <h1 className="max-w-2xl text-5xl font-medium leading-[1.08] tracking-tight md:text-7xl text-[#2B2216]">
             Sua próxima evolução começa com{" "}
             <span className="font-serif italic text-[#a17c3e]">
               estratégia.
@@ -83,14 +89,14 @@ export default function Home() {
           <div className="mt-9 flex flex-wrap gap-4">
             <a
               href="#planos"
-              className="rounded-full bg-[#a9813f] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#89672f]"
+              className="rounded-full bg-[#a9813f] px-7 py-4 text-sm font-semibold text-[#2B2216] transition hover:bg-[#89672f]"
             >
               Explorar os planos ↗
             </a>
 
             <a
               href="#metodo"
-              className="rounded-full border border-[#c9bda7] px-7 py-4 text-sm font-semibold transition hover:bg-[#eae1d1]"
+              className="rounded-full border border-[#c9bda7] px-7 py-4 text-sm font-semibold transition hover:bg-[#eae1d1] text-[#2B2216]"
             >
               Conhecer a proposta
             </a>
@@ -104,13 +110,13 @@ export default function Home() {
         </div>
 
         <div className="relative">
-          <div className="absolute -right-5 -top-5 h-32 w-32 rounded-full bg-[#dfc99e] opacity-40 blur-3xl" />
+          <div className="absolute -right-5 -top-5 h-32 w-32 rounded-full bg-[#2B2216] opacity-40 blur-3xl" />
 
-          <div className="relative overflow-hidden rounded-3xl bg-[#211e2b] p-7 text-white shadow-2xl md:p-9">
+          <div className="relative overflow-hidden rounded-3xl bg-[#2B2216] p-7 text-white shadow-2xl md:p-9">
             <div className="flex items-center justify-between border-b border-white/10 pb-6">
               <div>
                 <p className="text-xs tracking-[0.22em] text-[#cbb58b]">
-                  HORIZONTE STUDIO
+                  Horizonte Eventus
                 </p>
                 <h2 className="mt-2 text-xl font-medium">
                   Seu espaço de evolução
@@ -207,7 +213,7 @@ export default function Home() {
       </section>
 
       <section id="planos" className="mx-auto max-w-7xl px-6 py-20 md:py-28">
-        <div className="rounded-3xl bg-[#272331] px-7 py-12 text-center text-white md:px-16 md:py-16">
+        <div className="rounded-3xl bg-[#2B2216] px-7 py-12 text-center text-white md:px-16 md:py-16">
           <p className="text-xs font-semibold tracking-[0.22em] text-[#d9bb80]">
             ENCONTRE SEU CAMINHO
           </p>
