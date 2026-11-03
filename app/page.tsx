@@ -22,12 +22,12 @@ const features = [
 export default function Home() {
   return (
       <main className="min-h-screen bg-[#CDBE9F] text-[#211f1b]">
-      <header className="border-b border-[#ded4c0] bg-[#2B2216]">
+      <header className="sticky top-0 z-50 border-b border-[#ded4c0] bg-[#2B2216]">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
           <a href="#" className="flex items-center gap-3">
             <span className="flex h-18 w-18 items-center justify-center rounded-full  overflow-hidden">
               <Image
-                src="/simbolo.png"
+                src="/SímboloHE.png"
                 alt="Horizonte Eventus"
                 width={60}
                 height={1}
@@ -44,16 +44,16 @@ export default function Home() {
             </span>
           </a>
 
-          <div className="hidden items-center gap-8 text-sm md:flex">
+          <div className="hidden items-center gap-8 text-l md:flex">
             <a
                 href="#metodo"
-                className="inline-block transition-all duration-600 hover:text-[#9b742e] hover:scale-110 text-[#CDBE9F]"
+                className="inline-block transition-all duration-600 hover:text-[#9b742e] hover:scale-115 text-[#CDBE9F]"
             >
               Nossa proposta
             </a>
             <a
                 href="#planos"
-               className="inline-block transition-all duration-600 hover:text-[#9b742e] hover:scale-115 text-[#CDBE9F]"
+               className="inline-block transition-all duration-600 hover:text-[#9b742e] hover:scale-120 text-[#CDBE9F]"
             >
               Planos
             </a>
@@ -61,7 +61,7 @@ export default function Home() {
 
           <a
               href="#planos"
-              className="inline-block rounded-full px-5 py-3 text-sm font-medium transition-all duration-600 bg-[#CDBE9F] text-[#2B2216] hover:bg-[#C9A24B] hover:scale-115"
+              className="inline-block rounded-full px-5 py-3 text-l font-medium transition-all duration-650 bg-[#CDBE9F] text-[#2B2216] hover:bg-[#C9A24B] hover:scale-110"
           >
             Conhecer a Horizonte
           </a>
