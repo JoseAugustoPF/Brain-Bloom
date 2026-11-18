@@ -28,3 +28,26 @@ body {
 html {
   scroll-behavior: smooth;
 }
+
+@keyframes arrow-down-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.animate-arrow-down {
+  animation: arrow-down-float 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-arrow-down {
+    animation: none;
+  }
+}
