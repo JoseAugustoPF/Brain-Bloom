@@ -2,6 +2,7 @@ package com.brainbloom.app
 
 import android.app.TimePickerDialog
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -20,6 +21,14 @@ data class StudyWindow(val days: Set<Int>, val start: Int, val end: Int)
 
 private val dayNames = listOf("Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom")
 private fun time(minutes: Int) = "%02d:%02d".format(minutes / 60, minutes % 60)
+
+private fun allowed(context: Context): Set<String> = context.getSharedPreferences("allowed_apps", Context.MODE_PRIVATE)
+    .getStringSet("packages", emptySet())?.toSet() ?: emptySet()
+
+private fun saveAllowed(context: Context, packages: Set<String>) {
+    context.getSharedPreferences("allowed_apps", Context.MODE_PRIVATE).edit()
+        .putStringSet("packages", packages.toSet()).apply()
+}
 
 private fun load(context: Context): List<StudyWindow> = runCatching {
     val array = JSONArray(context.getSharedPreferences("schedule", Context.MODE_PRIVATE).getString("windows", "[]"))
@@ -53,6 +62,15 @@ private fun ScheduleScreen() {
     var start by remember { mutableIntStateOf(9 * 60) }
     var end by remember { mutableIntStateOf(10 * 60) }
     var error by remember { mutableStateOf("") }
+    var allowedApps by remember { mutableStateOf(allowed(context)) }
+    val apps = remember {
+        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        context.packageManager.queryIntentActivities(intent, 0)
+            .map { it.activityInfo.packageName to it.loadLabel(context.packageManager).toString() }
+            .filter { it.first != context.packageName }
+            .distinctBy { it.first }
+            .sortedBy { it.second.lowercase() }
+    }
 
     Column(Modifier.fillMaxSize().padding(20.dp)) {
         Text("Brain Bloom", style = MaterialTheme.typography.headlineMedium)
@@ -80,11 +98,24 @@ private fun ScheduleScreen() {
                 error = ""
             }
         }) { Text("Adicionar janela") }
-        LazyColumn {
+        LazyColumn(Modifier.weight(1f)) {
             items(windows) { window ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text("${window.days.sorted().joinToString { dayNames[it] }}  ${time(window.start)}–${time(window.end)}")
                     TextButton(onClick = { windows = windows - window; save(context, windows) }) { Text("Excluir") }
+                }
+            }
+        }
+        Text("Aplicativos permitidos", style = MaterialTheme.typography.titleMedium)
+        Text("Selecione os apps que poderão abrir durante o estudo.")
+        LazyColumn(Modifier.weight(1f)) {
+            items(apps) { (packageName, label) ->
+                Row(Modifier.fillMaxWidth()) {
+                    Checkbox(checked = packageName in allowedApps, onCheckedChange = { checked ->
+                        allowedApps = if (checked) allowedApps + packageName else allowedApps - packageName
+                        saveAllowed(context, allowedApps)
+                    })
+                    Text(label, modifier = Modifier.padding(top = 12.dp))
                 }
             }
         }
