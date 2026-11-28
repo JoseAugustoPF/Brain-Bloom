@@ -22,25 +22,26 @@ export function ScrollReveal({
     const el = ref.current;
     if (!el) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-
     el.classList.add("reveal-pending");
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        if (visible) {
           el.classList.remove("reveal-pending");
-          observer.disconnect();
+          el.classList.add("is-revealed");
+        } else {
+          el.classList.remove("is-revealed");
+          el.classList.add("reveal-pending");
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.05, rootMargin: "0px 0px -16px 0px" },
     );
 
     observer.observe(el);
     return () => {
       observer.disconnect();
-      el.classList.remove("reveal-pending");
+      el.classList.remove("reveal-pending", "is-revealed");
     };
   }, []);
 
@@ -85,14 +86,6 @@ export function BorderBeamCard({
   }, []);
 
   useEffect(() => {
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      paint(35);
-      return;
-    }
-
     let raf = 0;
     let last = 0;
     const tick = (now: number) => {
@@ -137,7 +130,7 @@ export function BorderBeamCard({
 }
 .${cls} .he-beam-glow {
   filter: blur(10px);
-  opacity: 0.24;
+  opacity: 0.28;
   z-index: 0;
 }
 `,
@@ -151,6 +144,12 @@ export function BorderBeamCard({
         targetSpeedRef.current = 110;
       }}
       onMouseLeave={() => {
+        targetSpeedRef.current = 34;
+      }}
+      onTouchStart={() => {
+        targetSpeedRef.current = 130;
+      }}
+      onTouchEnd={() => {
         targetSpeedRef.current = 34;
       }}
       className={`relative ${cls} ${className}`}

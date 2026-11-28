@@ -2,6 +2,7 @@ import type React from "react";
 import Image from "next/image";
 import { BorderBeamCard, ScrollReveal } from "./components/MotionPrimitives";
 import { Magnetic, Marquee, Parallax, ScrollHighlight, ScrollProgress, SmoothScroll, SplitHeading, WordRotator } from "./components/Animations";
+import { MobileMenu } from "./components/MobileMenu";
 
 // TODO: troque pelo link real de atendimento (WhatsApp, Discord, Instagram etc.).
 const CONTACT_URL = "#planos";
@@ -207,7 +208,10 @@ export default function Home() {
             <a href="#planos">Planos</a>
             <a href="#faq">Dúvidas</a>
           </div>
-          <Magnetic strength={0.25}><a className="nav-cta" href="#planos">Quero começar <Arrow /></a></Magnetic>
+          <div className="nav-cta-desktop">
+            <Magnetic strength={0.25}><a className="nav-cta" href="#planos">Quero começar <Arrow /></a></Magnetic>
+          </div>
+          <MobileMenu />
         </nav>
       </header>
 
